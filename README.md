@@ -272,6 +272,33 @@ Now should be able to access to the **webnodb** web page at the following url `h
   * Show the system
   * Show the container IP address and the hostname of each container
   * Show the container ports
+* Generate Certificate
+```yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+...
+spec:
+  secretName: xxx
+  issuerRef:
+    name: letsencrypt-cloudflare
+    kind: ClusterIssuer
+...
+```
+* Update the ingress in order to use the TLS certificat you have created 
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+...
+annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-cloudflare
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - webdb.[your_namespace].net4255.luxbulb.org
+      secretName: your-cert_secret
+...
+``` 
 
 ### References
 * [Kubernetes Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)
