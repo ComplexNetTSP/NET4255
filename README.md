@@ -296,7 +296,7 @@ spec:
   tls:
     - hosts:
         - webdb.[your_namespace].net4255.luxbulb.org
-      secretName: your-cert_secret
+      secretName: your-cert-secret
 ...
 ``` 
 
