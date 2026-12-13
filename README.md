@@ -14,33 +14,28 @@
 * Before starting a given step, present the sketch of your infrastructure to a professor.
 * We strongly recommend that you use [Alpine OS](https://www.alpinelinux.org/) as the base operating system for your [docker image](https://www.docker.com/blog/how-to-use-the-alpine-docker-official-image/). 
 
+
 ## Challenge 0: Install
 On your own computer install the following software:
 * [Docker Desktop](https://docs.docker.com/get-docker/)
-* [Conda](https://www.anaconda.com/download) installation steps:
+* [uv](https://docs.astral.sh/uv/) installation steps:
     * Run the following commands (Linux systems only, WSL works too):
     ```bash
-    mkdir -p ~/miniconda3
-    wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
-    bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
-    rm ~/miniconda3/miniconda.sh
-    source ~/miniconda3/bin/activate
-    conda init --all
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    source $HOME/.local/bin/env
     ```
-    * Create & enter your virtual python environment:
+    * Create & enter your virtual Python environment:
     ```bash
-    conda create -n [env-name]
-    conda activate [env-name]
+    uv venv [env-name]
+    source [env-name]/bin/activate
     ```
-    * Install pip in your env:
+    * e.g., `[env-name]`: `.venv-<namespace>`
+    * Install packages inside your Python virtual environment using uv:
     ```bash
-    conda install pip
-    ```
-    * Install packages inside your python virtual environnement using pip:
-    ```bash
-    pip install [package1] [package2] ...
+    uv pip install [package1] [package2] ...
     ```
 * IDE ([VSCode](https://code.visualstudio.com/), etc)
+
 
 ## Challenge 1: Create a Simple Web page and develop a docker file for your website (1 pt)
 
